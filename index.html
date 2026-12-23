@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Sedik — Arabic web apps for small businesses</title>
+<meta name="description" content="I build offline-friendly Arabic web apps for small businesses and schools: point of sale, print room portals, lessons platforms and dealer systems. Working demos and source.">
+<meta property="og:title" content="Mohamed Sedik — Arabic web apps for small businesses">
+<meta property="og:description" content="Point of sale, school print portals, lessons platforms and dealer systems. Every project has a live demo you can click through.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f766e%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-size=%2728%27 font-family=%27sans-serif%27 font-weight=%27bold%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EMS%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0f172a; --muted:#5b6b7f; --line:#e4e9ef; --bg:#f7f9fa; --card:#fff;
+    --brand:#0f766e; --brand-dark:#0b5d57; --accent:#e8833a; --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 12px 30px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(1080px,100% - 40px); margin:0 auto}
+  a{color:var(--brand-dark)}
+  h1,h2,h3{line-height:1.25; margin:0}
+
+  /* hero */
+  header{padding:56px 0 34px; background:linear-gradient(180deg,#0f766e,#0b5d57); color:#fff}
+  .hero{display:flex; align-items:flex-start; justify-content:space-between; gap:32px; flex-wrap:wrap}
+  .hero h1{font-size:clamp(28px,4vw,42px); font-weight:800; letter-spacing:-.5px}
+  .hero .role{margin:10px 0 0; font-size:17px; color:rgba(255,255,255,.92); max-width:640px}
+  .hero .ar{margin:12px 0 0; font-size:15px; color:rgba(255,255,255,.8); direction:rtl; max-width:640px}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+  .btn{display:inline-flex; align-items:center; gap:8px; border-radius:12px; padding:12px 20px; font-weight:800; font-size:15px; text-decoration:none; border:1px solid transparent}
+  .btn.primary{background:#fff; color:var(--brand-dark)}
+  .btn.ghost{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.4)}
+  .facts{display:flex; gap:26px; flex-wrap:wrap; margin-top:26px; font-size:13.5px; color:rgba(255,255,255,.85)}
+  .facts b{display:block; font-size:20px; color:#fff}
+
+  main{padding:44px 0 20px}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px}
+  .section-head h2{font-size:24px; font-weight:800}
+  .section-head p{margin:0; color:var(--muted); font-size:14px}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .project{display:grid; grid-template-columns:1.05fr .95fr; gap:0; margin-bottom:22px}
+  @media(max-width:860px){ .project{grid-template-columns:1fr} }
+  .project .shot{background:#eef2f6; display:flex; align-items:stretch}
+  .project .shot img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block; min-height:280px}
+  .project .body{padding:26px 26px 24px}
+  .kicker{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+  .project h3{font-size:21px; margin:6px 0 8px; font-weight:800}
+  .project .problem{margin:0 0 10px; color:#334155; font-size:14.5px}
+  .project ul{margin:0 0 14px; padding-left:18px; color:#334155; font-size:14.5px}
+  .project li{margin-bottom:4px}
+  .tags{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px}
+  .tag{font-size:12px; font-weight:700; background:#eef6f5; color:var(--brand-dark); border-radius:999px; padding:3px 10px}
+  .links{display:flex; gap:14px; flex-wrap:wrap; font-size:14px; font-weight:700}
+  .links a{text-decoration:none; border-bottom:1px solid rgba(15,118,110,.35)}
+
+  .grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+  @media(max-width:860px){ .grid3{grid-template-columns:1fr} }
+  .mini{padding:20px}
+  .mini h3{font-size:16px; margin-bottom:6px}
+  .mini p{margin:0; font-size:14px; color:var(--muted)}
+  .mini a{font-size:14px; font-weight:700; text-decoration:none}
+
+  .strip{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); margin:34px 0 10px}
+  .strip h2{font-size:22px; margin-bottom:14px}
+  .strip ol{margin:0; padding-left:20px; color:#334155}
+  .strip li{margin-bottom:8px}
+
+  footer{margin-top:40px; padding:30px 0 60px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+  .contact{display:flex; gap:18px; flex-wrap:wrap; margin-top:10px}
+  .contact a{font-weight:700; text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1>Mohamed Sedik</h1>
+      <p class="role">I build Arabic web apps for small businesses and schools: point of sale, print
+        room portals, lessons platforms and dealer systems. Offline-friendly, phone-first, delivered
+        with a working demo you can click through.</p>
+      <p class="ar">أبني تطبيقات ويب بالعربي للمحلات والمدارس — كاشير ومخزون، بوابة طباعة للمدرسين، منصة دروس، وأنظمة بيع بالتقسيط.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/201030032077" rel="noopener">WhatsApp me</a>
+        <a class="btn ghost" href="https://github.com/mrsedik" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-sedik-68984b297/" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="facts">
+        <div><b>4</b>live demos</div>
+        <div><b>100%</b>Arabic RTL interfaces</div>
+        <div><b>0</b>monthly server cost for the static builds</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="section-head">
+    <h2>Selected work</h2>
+    <p>Each project has a live demo, the source, and a README that explains what it does.</p>
+  </div>
+
+  <!-- 1. POS -->
+  <article class="card project">
+    <div class="shot"><img src="shots/pos.png" alt="Store Manager reports screen"></div>
+    <div class="body">
+      <div class="kicker">Point of sale</div>
+      <h3>Store Manager — offline POS and stock</h3>
+      <p class="problem">Small shops run on a paper notebook: sales in one, stock in another, profit guessed at the end of the month.</p>
+      <ul>
+        <li>Barcode cashier, items, stock value, supplier purchases, returns, customer credit</li>
+        <li>Profit reports by date range and CSV export that opens correctly in Excel</li>
+        <li>Works with no internet and no server: data stays in the browser, backup is one JSON file</li>
+      </ul>
+      <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">IndexedDB</span><span class="tag">PWA</span><span class="tag">Arabic RTL</span></div>
+      <div class="links">
+        <a href="https://mrsedik.github.io/store-manager-demo/" rel="noopener">Live demo</a>
+        <a href="https://github.com/mrsedik/store-manager-demo" rel="noopener">Source</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. Teachers portal -->
+  <article class="card project">
+    <div class="shot"><img src="shots/portal.png" alt="Teachers files portal dashboard"></div>
+    <div class="body">
+      <div class="kicker">School operations</div>
+      <h3>Teachers files portal — print room queue</h3>
+      <p class="problem">Twenty teachers send printing over WhatsApp; the office loses track of which file, which class, how many copies, and what has already been printed.</p>
+      <ul>
+        <li>Public upload form: teacher, grade, subject, copy count, file</li>
+        <li>Office dashboard with the day's copy total, print queue and printed/not-printed state</li>
+        <li>Daily distribution per grade and a CSV export for the office records</li>
+      </ul>
+      <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Google Apps Script build</span><span class="tag">Arabic RTL</span></div>
+      <div class="links">
+        <a href="https://mrsedik.github.io/teachers-files-portal-demo/" rel="noopener">Live demo</a>
+        <a href="https://github.com/mrsedik/teachers-files-portal-demo" rel="noopener">Source</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. Lessons -->
+  <article class="card project">
+    <div class="shot"><img src="shots/lessons.png" alt="Lessons platform instant marking"></div>
+    <div class="body">
+      <div class="kicker">Education</div>
+      <h3>Lessons platform — student, parent and teacher</h3>
+      <p class="problem">A teacher sending homework and tests over WhatsApp has no record of who took what, and marking a test takes a week.</p>
+      <ul>
+        <li>Students log in with the name and code the teacher issued, no passwords to forget</li>
+        <li>Tests marked the moment they are submitted, with a question-by-question review</li>
+        <li>Parents see their own child's results only; the teacher manages students, lessons, tests and results</li>
+      </ul>
+      <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Apps Script + Sheets</span><span class="tag">Three roles</span></div>
+      <div class="links">
+        <a href="https://mrsedik.github.io/lessons-platform-demo/" rel="noopener">Live demo</a>
+        <a href="https://mrsedik.github.io/lessons-platform-demo/admin.html" rel="noopener">Teacher dashboard</a>
+        <a href="https://github.com/mrsedik/lessons-platform-demo" rel="noopener">Source</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. Moto -->
+  <article class="card project">
+    <div class="shot"><img src="shots/moto.png" alt="Motorcycle shop dashboard"></div>
+    <div class="body">
+      <div class="kicker">Dealer system</div>
+      <h3>Motorcycle shop — sales, instalments and treasury</h3>
+      <p class="problem">A dealer selling bikes on instalments keeps three notebooks: stock, who owes what each month, and the cash box.</p>
+      <ul>
+        <li>Every bike with chassis and engine number, cost, cash price and instalment price</li>
+        <li>One sale writes the instalment schedule and the treasury receipt together</li>
+        <li>Collections, overdue marking, customer balances, expenses and profit reports</li>
+      </ul>
+      <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Supabase build</span><span class="tag">Arabic RTL</span></div>
+      <div class="links">
+        <a href="https://mrsedik.github.io/motorcycle-shop-demo/" rel="noopener">Live demo</a>
+        <a href="https://github.com/mrsedik/motorcycle-shop-demo" rel="noopener">Source</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="section-head" style="margin-top:34px">
+    <h2>Also public</h2>
+    <p>Smaller builds and product pages.</p>
+  </div>
+  <div class="grid3">
+    <div class="card mini">
+      <h3>Nazzel — Android video downloader</h3>
+      <p>Kotlin app, yt-dlp based, Arabic interface. Sideloaded APK, source on GitHub (GPL).</p>
+      <p style="margin-top:8px"><a href="https://github.com/mrsedik/nazzel" rel="noopener">Repository</a></p>
+    </div>
+    <div class="card mini">
+      <h3>Store Manager — product page</h3>
+      <p>The commercial page for the POS: features, permissions table, screenshots and licensing.</p>
+      <p style="margin-top:8px"><a href="https://github.com/mrsedik/store-manager" rel="noopener">Repository</a></p>
+    </div>
+    <div class="card mini">
+      <h3>Grade 4 maths workbook — sales page</h3>
+      <p>A one-page product site for a printable maths workbook: samples, contents and ordering.</p>
+      <p style="margin-top:8px"><a href="https://mrsedik.github.io/maths-year4-term2/" rel="noopener">Page</a></p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <h2>How I work</h2>
+    <ol>
+      <li><b>Scope in writing first.</b> What the app does, what it does not do, and what "done" means, before any code.</li>
+      <li><b>You click it before you pay for it.</b> Every project ships a working demo with sample data, so the decision is made on the real screens.</li>
+      <li><b>It runs where your business runs.</b> Static, offline-first builds where there is no server to pay for, and a proper backend only where it earns its keep.</li>
+      <li><b>Handover is part of the job.</b> A README, a short walkthrough, and the backup and restore path written down.</li>
+    </ol>
+  </div>
+
+  <div class="strip" style="margin-top:22px">
+    <h2>Tools</h2>
+    <div class="tags" style="margin:0">
+      <span class="tag">HTML / CSS / JavaScript</span><span class="tag">IndexedDB</span><span class="tag">Service workers</span>
+      <span class="tag">Supabase</span><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span>
+      <span class="tag">Kotlin / Android</span><span class="tag">GitHub Pages</span><span class="tag">Arabic RTL design</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Mohamed Sedik</strong> — Assiut, Egypt.
+    <div class="contact">
+      <a href="https://wa.me/201030032077" rel="noopener">WhatsApp</a>
+      <a href="https://github.com/mrsedik" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohamed-sedik-68984b297/" rel="noopener">LinkedIn</a>
+      <a href="mailto:msedik13579@gmail.com">msedik13579@gmail.com</a>
+    </div>
+    <p style="margin-top:14px;font-size:13px">Every demo on this page runs on sample data in your own browser. No real shop, school or pupil data is published.</p>
+  </div>
+</footer>
+
+</body>
+</html>
